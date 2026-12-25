@@ -42,7 +42,7 @@ python3 docker/check_demo.py "$OUT/demo_py.log" | tee "$OUT/c1.log"
 
 echo "[demo] 3/3 TCAFF against single CLIPPER solutions, simulated robots, ${SEEDS} seed(s)"
 python3 docker/compare_sim.py --which "$WHICH" --seeds "$SEEDS" --mot-seeds "$MOT_SEEDS" \
-    --duration "$DURATION" --out "$OUT" 2>&1 | grep -v "cv_bridge" | tee "$OUT/compare_sim.log"
+    --duration "$DURATION" --out "$OUT" 2>&1 | grep --line-buffered -v "cv_bridge" | tee "$OUT/compare_sim.log"
 [ "${PIPESTATUS[0]}" -eq 0 ] || WORKING=1
 
 echo "[demo] criteria, limits fixed before the first run:"

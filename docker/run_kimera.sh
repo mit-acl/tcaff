@@ -10,7 +10,7 @@ IMGSZ="${IMGSZ:-256}"
 cd "$(dirname "$0")/.."
 for r in sparkal1 sparkal2; do
     [ -s "$OUT/$r.json" ] || python3 docker/kimera_detect.py --data "$DATA" --robot "$r" \
-        --imgsz "$IMGSZ" --out "$OUT/$r.json" 2>&1 | { grep -v "Speed\|^$\|^0:" || true; }
+        --imgsz "$IMGSZ" --out "$OUT/$r.json" 2>&1 | { grep --line-buffered -v "Speed\|^$\|^0:" || true; }
 done
 python3 docker/kimera_align.py --data "$DATA" --out "$OUT" "$@" | tee "$OUT/kimera_align.log"
 if [ "${STRICT:-0}" = 1 ]; then
